@@ -298,7 +298,9 @@ tenant in `backend/db.py` and `backend/worker.py`:
 artifacts using the local WSL Noir toolchain.
 
 The request must include `videoHash`, `credentialSecret`, and
-`nullifierSecret`.
+`nullifierSecret` (plus optional `verifierScope`, default `"0"`, and `epoch`,
+default `0`). On success it returns HTTP `200` with
+`{"ok": true, "proof": { ... }}` containing the generated proof artifacts.
 
 Environment override:
 
